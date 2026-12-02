@@ -6,14 +6,16 @@
 
 Open-source **Agent Skills (`SKILL.md`)** for pharmaceutical, biotech, CDMO, 503B compounding, and medical device QA, regulatory affairs, manufacturing, and validation teams — compatible with **Claude Code**, **OpenAI Codex**, **Cursor**, **Windsurf**, and **Antigravity**.
 
-Every skill grounds its guidance in verified primary-source `fda.gov`, `openFDA`, `eCFR`, `EU MDR`, `EU GMP`, and `ISO 13485` data via **[Seal’s free, zero-authentication Remote MCP Server (`v1.6.0`, 25 tools)](https://seal.run/agents)** (`https://seal.run/api/mcp`) and **[Seal’s 45 free GxP web tools](https://seal.run/tools)**.
+Every skill grounds its guidance in verified primary-source `fda.gov`, `openFDA`, `eCFR`, `EU MDR`, `EU GMP`, and `ISO 13485` data via **[Seal’s free, zero-authentication Remote MCP Server (`v1.7.0`, 27 tools)](https://seal.run/agents)** (`https://seal.run/api/mcp`) and **[Seal’s 47 free GxP web tools](https://seal.run/tools)**.
 
 ---
 
-## Included Skills (11)
+## Included Skills (13)
 
 | Skill | Path | What It Automates | Primary Seal Tools / MCP |
 |---|---|---|---|
+| **FDA Purple Book Biologics & Biosimilars** | [`skills/fda-purple-book-biosimilars/SKILL.md`](skills/fda-purple-book-biosimilars/SKILL.md) | Analyzes 757 official FDA Purple Book licensed BLAs, 96 approved 351(k) biosimilars, 54 interchangeables, 22 reference clusters & 12-year exclusivity dates | `search_fda_purple_book`, [FDA Purple Book Explorer](https://seal.run/tools/fda-purple-book) |
+| **FDA Class III PMA & Supplement Strategy** | [`skills/fda-pma-class-iii-supplements/SKILL.md`](skills/fda-pma-class-iii-supplements/SKILL.md) | Benchmarks 57,592 official Class III PMA decisions, real review-day medians across 7 supplement tracks (30-Day Notice to Panel-Track) & 19 panels | `search_fda_pma_approvals`, [FDA Class III PMA Explorer](https://seal.run/tools/fda-pma-explorer) |
 | **FDA Orange Book Patents & Patent Cliffs** | [`skills/fda-orange-book-patent-cliff/SKILL.md`](skills/fda-orange-book-patent-cliff/SKILL.md) | Analyzes 48,990 official FDA Orange Book drug listings, 22,354 active patents, 2,408 statutory exclusivities (NCE, ODE, PED, CGT, GAIN) & 2026-2032 patent cliffs | `search_fda_orange_book`, [FDA Orange Book Explorer](https://seal.run/tools/fda-orange-book) |
 | **FDA Device Classification & QMSR Scope** | [`skills/fda-device-classification-qmsr/SKILL.md`](skills/fda-device-classification-qmsr/SKILL.md) | Looks up all 7,106 official FDA medical device product codes (21 CFR 862-892), Class I/II/III, 510(k)/PMA/Exempt routes & FDA QMSR Part 820 requirements | `lookup_fda_device_classification`, [FDA Device Classification](https://seal.run/tools/fda-device-classification) |
 | **FDA Drug Shortages & 503B Eligibility** | [`skills/fda-drug-shortages-503b/SKILL.md`](skills/fda-drug-shortages-503b/SKILL.md) | Screens 1,575 official openFDA shortage NDCs (69 active, 52 sterile injectables), checks FD&C Act Section 503B compounding eligibility & supplier risk | `search_fda_drug_shortages`, `calculate_usp_797_bud`, [FDA Drug Shortages](https://seal.run/tools/fda-drug-shortages) |
@@ -47,7 +49,7 @@ git clone https://github.com/opvia/gxp-agent-skills.git ~/.claude/skills/gxp-age
 ---
 
 ## Related Open Resources from Seal
-- **Remote MCP Server & Stdio Bridge (25 tools):** [`opvia/seal-gxp-mcp`](https://github.com/opvia/seal-gxp-mcp)
+- **Remote MCP Server & Stdio Bridge (27 tools):** [`opvia/seal-gxp-mcp`](https://github.com/opvia/seal-gxp-mcp)
 - **Open CC0 FDA & EU GxP Datasets (CSV/JSON):** [`opvia/fda-gxp-datasets`](https://github.com/opvia/fda-gxp-datasets)
 - **2026 State of FDA GxP Enforcement Report:** [seal.run/tools/fda-enforcement-report-2026](https://seal.run/tools/fda-enforcement-report-2026)
 - **Neil — Seal’s GxP AI Agent:** [seal.run/neil](https://seal.run/neil)
