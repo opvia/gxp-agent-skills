@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "GxP & FDA Regulatory Agent Skills (SKILL.md)"
+message: "If you use these open-source GxP & FDA Agent Skills in agent workflows or evaluations, please cite them as below."
+type: software
+authors:
+  - name: "Seal (Opvia Ltd.)"
+    website: "https://seal.run"
+url: "https://seal.run/agents"
+repository-code: "https://github.com/opvia/gxp-agent-skills"
+license: MIT
+version: "1.3.0"
+date-released: "2026-12-02"
+keywords:
+  - agent-skills
+  - skill-md
+  - fda
+  - gxp
+  - mcp
+  - qmsr
+  - pharma
