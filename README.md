@@ -6,14 +6,19 @@
 
 Open-source **Agent Skills (`SKILL.md`)** for pharmaceutical, biotech, CDMO, 503B compounding, and medical device QA, regulatory affairs, manufacturing, and validation teams — compatible with **Claude Code**, **OpenAI Codex**, **Cursor**, **Windsurf**, and **Antigravity**.
 
-Every skill grounds its guidance in verified primary-source `fda.gov`, `openFDA`, `eCFR`, `EU MDR`, `EU GMP`, and `ISO 13485` data via **[Seal’s free, zero-authentication Remote MCP Server (`v1.7.0`, 27 tools)](https://seal.run/agents)** (`https://seal.run/api/mcp`) and **[Seal’s 47 free GxP web tools](https://seal.run/tools)**.
+Every skill grounds its guidance in verified primary-source `fda.gov`, `openFDA`, `eCFR`, `EU MDR`, `EU GMP`, `ICH`, `USP`, and `ISO 13485` data via **[Seal’s free, zero-authentication Remote MCP Server (`v1.12.0`, 35 tools)](https://seal.run/agents)** (`https://seal.run/api/mcp`) and **[Seal’s 55 free GxP & Pharma Data Science web tools](https://seal.run/tools)**.
 
 ---
 
-## Included Skills (13)
+## Included Skills (18)
 
 | Skill | Path | What It Automates | Primary Seal Tools / MCP |
 |---|---|---|---|
+| **Stage 3 CPV Control Charts & Nelson Rules** | [`skills/pharma-cpv-spc-nelson-rules/SKILL.md`](skills/pharma-cpv-spc-nelson-rules/SKILL.md) | Computes deterministic Shewhart I-MR limits (`d2=1.128`), all 8 Nelson & Western Electric rules, Cpk/Ppk & NumPy Python scripts | `evaluate_cpv_control_chart`, [CPV Control Chart Calculator](https://seal.run/tools/cpv-control-chart-calculator) |
+| **ELISA 4PL/5PL Curve Fit & USP `<1032>` Potency** | [`skills/elisa-4pl-5pl-bioassay-potency/SKILL.md`](skills/elisa-4pl-5pl-bioassay-potency/SKILL.md) | Runs Levenberg-Marquardt 4PL/5PL fits, EC50/IC50, %Recovery, USP `<1032>`/`<1034>` parallelism, relative potency & SciPy code | `fit_elisa_4pl_curve`, [ELISA 4PL/5PL Calculator](https://seal.run/tools/elisa-4pl-5pl-calculator) |
+| **Bioreactor Scale-Up (P/V, Tip Speed, kLa, IVCD/qP)** | [`skills/bioreactor-scaleup-ivcd-qp/SKILL.md`](skills/bioreactor-scaleup-ivcd-qp/SKILL.md) | Computes constant `P/V` vs tip-speed target rpm, mammalian shear alerts (`>1.8 m/s`), Van’t Riet `kLa`, fed-batch IVCD & `qP` | `calculate_bioreactor_scale_up`, [Bioreactor Scale-Up Calculator](https://seal.run/tools/bioreactor-scale-up-calculator) |
+| **Pharma AI/ML Credibility & EU Annex 22** | [`skills/pharma-ai-gxp-credibility-annex22/SKILL.md`](skills/pharma-ai-gxp-credibility-annex22/SKILL.md) | Maps PD, PAT, QC & QA AI models to FDA’s Jan 2025 7-Step Risk Matrix (`Influence × Consequence`), Draft EU Annex 22 & GAMP 5 | `assess_ai_gxp_credibility`, [AI/ML GxP Credibility Classifier](https://seal.run/tools/ai-gxp-credibility-classifier) |
+| **FDA Complete Response Letters (CRL) & PAI Readiness** | [`skills/fda-crl-pai-cmc-readiness/SKILL.md`](skills/fda-crl-pai-cmc-readiness/SKILL.md) | Searches all 467 official openFDA NDA/BLA CRLs (**74%** Facility GMP/CMC/Sterility; **50%** zero clinical) for PAI & CDMO risk prep | `search_fda_crls`, [FDA CRL Explorer](https://seal.run/tools/fda-crl-explorer) |
 | **FDA Purple Book Biologics & Biosimilars** | [`skills/fda-purple-book-biosimilars/SKILL.md`](skills/fda-purple-book-biosimilars/SKILL.md) | Analyzes 757 official FDA Purple Book licensed BLAs, 96 approved 351(k) biosimilars, 54 interchangeables, 22 reference clusters & 12-year exclusivity dates | `search_fda_purple_book`, [FDA Purple Book Explorer](https://seal.run/tools/fda-purple-book) |
 | **FDA Class III PMA & Supplement Strategy** | [`skills/fda-pma-class-iii-supplements/SKILL.md`](skills/fda-pma-class-iii-supplements/SKILL.md) | Benchmarks 57,592 official Class III PMA decisions, real review-day medians across 7 supplement tracks (30-Day Notice to Panel-Track) & 19 panels | `search_fda_pma_approvals`, [FDA Class III PMA Explorer](https://seal.run/tools/fda-pma-explorer) |
 | **FDA Orange Book Patents & Patent Cliffs** | [`skills/fda-orange-book-patent-cliff/SKILL.md`](skills/fda-orange-book-patent-cliff/SKILL.md) | Analyzes 48,990 official FDA Orange Book drug listings, 22,354 active patents, 2,408 statutory exclusivities (NCE, ODE, PED, CGT, GAIN) & 2026-2032 patent cliffs | `search_fda_orange_book`, [FDA Orange Book Explorer](https://seal.run/tools/fda-orange-book) |
@@ -49,7 +54,7 @@ git clone https://github.com/opvia/gxp-agent-skills.git ~/.claude/skills/gxp-age
 ---
 
 ## Related Open Resources from Seal
-- **Remote MCP Server & Stdio Bridge (27 tools):** [`opvia/seal-gxp-mcp`](https://github.com/opvia/seal-gxp-mcp)
+- **Remote MCP Server & Stdio Bridge (35 tools, v1.12.0):** [`opvia/seal-gxp-mcp`](https://github.com/opvia/seal-gxp-mcp)
 - **Open CC0 FDA & EU GxP Datasets (CSV/JSON):** [`opvia/fda-gxp-datasets`](https://github.com/opvia/fda-gxp-datasets)
 - **2026 State of FDA GxP Enforcement Report:** [seal.run/tools/fda-enforcement-report-2026](https://seal.run/tools/fda-enforcement-report-2026)
 - **Neil — Seal’s GxP AI Agent:** [seal.run/neil](https://seal.run/neil)
