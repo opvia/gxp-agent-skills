@@ -1,0 +1,4 @@
+interface:
+  display_name: "eDHR software demo"
+  short_description: "Check a software demo against nine fictional devices"
+  default_prompt: "Use $edhr-software-demo to prepare the same traceability exercise for two software vendors and a separate reviewer key."
