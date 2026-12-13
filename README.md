@@ -6,14 +6,22 @@
 
 Open-source **Agent Skills (`SKILL.md`)** for pharmaceutical, biotech, CDMO, 503B compounding, and medical device QA, regulatory affairs, manufacturing, and validation teams — compatible with **Claude Code**, **OpenAI Codex**, **Cursor**, **Windsurf**, and **Antigravity**.
 
-Every skill grounds its guidance in verified primary-source `fda.gov`, `openFDA`, `eCFR`, `EU MDR`, `EU GMP`, `ICH`, `USP`, and `ISO 13485` data via **[Seal’s free, zero-authentication Remote MCP Server (`v1.13.0`, 36 tools)](https://seal.run/agents)** (`https://seal.run/api/mcp`) and **[Seal’s 55 free GxP & Pharma Data Science web tools](https://seal.run/tools)**.
+The regulatory skills use public sources through [Seal’s free MCP server](https://seal.run/agents) and [web tools](https://seal.run/tools). The [eDHR software demo](skills/edhr-software-demo/SKILL.md) runs offline with fictional data.
+
+### Comparing medical device software?
+
+Give each supplier the same [five CSVs and brief](skills/edhr-software-demo/assets/vendor). Keep the key to yourself. Ask your assistant to **“Use edhr-software-demo to check the current CL-041 trace for North. Flag missing serials, duplicates and records from another client. Leave untested features open.”**
+
+You can also [run the exercise in a browser and download the Excel key](https://seal.run/tools/edhr-traceability-test?utm_source=github&utm_medium=referral&utm_campaign=edhr_demo_skill). Seal sells eDHR software. Use the same test for Seal as for any other supplier.
 
 ---
 
-## Included Skills (19)
+## Included Skills (20)
 
 | Skill | Path | What It Automates | Primary Seal Tools / MCP |
 |---|---|---|---|
+| **Medical device eDHR software demo** | [`edhr-software-demo`](skills/edhr-software-demo/SKILL.md) | Tests lot history after rework, shipment IDs, open issues and client separation across nine serials. Includes an offline CSV checker. | [eDHR traceability test](https://seal.run/tools/edhr-traceability-test) |
+| **EU & UK GMP inspection readiness** | [`eu-uk-gmp-inspection-readiness`](skills/eu-uk-gmp-inspection-readiness/SKILL.md) | Reviews EU and UK non-compliance reports and prepares inspection follow-up questions. | `search_eu_uk_gmp_inspections`, [inspection explorer](https://seal.run/tools/eu-uk-gmp-inspections) |
 | **Stage 3 CPV Control Charts & Nelson Rules** | [`skills/pharma-cpv-spc-nelson-rules/SKILL.md`](skills/pharma-cpv-spc-nelson-rules/SKILL.md) | Computes deterministic Shewhart I-MR limits (`d2=1.128`), all 8 Nelson & Western Electric rules, Cpk/Ppk & NumPy Python scripts | `evaluate_cpv_control_chart`, [CPV Control Chart Calculator](https://seal.run/tools/cpv-control-chart-calculator) |
 | **ELISA 4PL/5PL Curve Fit & USP `<1032>` Potency** | [`skills/elisa-4pl-5pl-bioassay-potency/SKILL.md`](skills/elisa-4pl-5pl-bioassay-potency/SKILL.md) | Runs Levenberg-Marquardt 4PL/5PL fits, EC50/IC50, %Recovery, USP `<1032>`/`<1034>` parallelism, relative potency & SciPy code | `fit_elisa_4pl_curve`, [ELISA 4PL/5PL Calculator](https://seal.run/tools/elisa-4pl-5pl-calculator) |
 | **Bioreactor Scale-Up (P/V, Tip Speed, kLa, IVCD/qP)** | [`skills/bioreactor-scaleup-ivcd-qp/SKILL.md`](skills/bioreactor-scaleup-ivcd-qp/SKILL.md) | Computes constant `P/V` vs tip-speed target rpm, mammalian shear alerts (`>1.8 m/s`), Van’t Riet `kLa`, fed-batch IVCD & `qP` | `calculate_bioreactor_scale_up`, [Bioreactor Scale-Up Calculator](https://seal.run/tools/bioreactor-scale-up-calculator) |
@@ -37,18 +45,18 @@ Every skill grounds its guidance in verified primary-source `fda.gov`, `openFDA`
 
 ## Quick Setup
 
-### 1. Connect Seal’s Free Zero-Auth MCP Server (Recommended)
+### 1. Connect the free MCP server for live lookups (optional)
 ```bash
 claude mcp add --transport http seal-gxp https://seal.run/api/mcp
 ```
 
 ### 2. Install Skills
 ```bash
-# Using the open Agent Skills CLI (Claude Code / Codex / Cursor / Windsurf)
-npx skills add opvia/gxp-agent-skills
+# Install only the offline eDHR demo with the Agent Skills CLI
+bunx skills add opvia/gxp-agent-skills --skill edhr-software-demo
 
-# Or clone directly into your agent skills folder
-git clone https://github.com/opvia/gxp-agent-skills.git ~/.claude/skills/gxp-agent-skills
+# Or clone the collection to inspect the files and use them directly
+git clone https://github.com/opvia/gxp-agent-skills.git
 ```
 
 ---
