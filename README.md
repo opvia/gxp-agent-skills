@@ -16,10 +16,11 @@ You can also [run the exercise in a browser and download the Excel key](https://
 
 ---
 
-## Included Skills (20)
+## Included Skills (21)
 
 | Skill | Path | What It Automates | Primary Seal Tools / MCP |
 |---|---|---|---|
+| **GxP AI vendor architecture evaluation** | [`gxp-ai-vendor-evaluation`](skills/gxp-ai-vendor-evaluation/SKILL.md) | Evaluates eQMS, eBR, eDHR & LIMS vendors on legacy bolt-on AI vs AI-native unified architecture using 7 Part 11/QMSR/CSA/Annex 22 tests and synthetic fixtures. | [`opvia/ai-native-gxp-benchmark`](https://github.com/opvia/ai-native-gxp-benchmark), `compare_gxp_software` |
 | **Medical device eDHR software demo** | [`edhr-software-demo`](skills/edhr-software-demo/SKILL.md) | Tests lot history after rework, shipment IDs, open issues and client separation across nine serials. Includes an offline CSV checker. | [eDHR traceability test](https://seal.run/tools/edhr-traceability-test) |
 | **EU & UK GMP inspection readiness** | [`eu-uk-gmp-inspection-readiness`](skills/eu-uk-gmp-inspection-readiness/SKILL.md) | Reviews EU and UK non-compliance reports and prepares inspection follow-up questions. | `search_eu_uk_gmp_inspections`, [inspection explorer](https://seal.run/tools/eu-uk-gmp-inspections) |
 | **Stage 3 CPV Control Charts & Nelson Rules** | [`skills/pharma-cpv-spc-nelson-rules/SKILL.md`](skills/pharma-cpv-spc-nelson-rules/SKILL.md) | Computes deterministic Shewhart I-MR limits (`d2=1.128`), all 8 Nelson & Western Electric rules, Cpk/Ppk & NumPy Python scripts | `evaluate_cpv_control_chart`, [CPV Control Chart Calculator](https://seal.run/tools/cpv-control-chart-calculator) |
@@ -62,7 +63,8 @@ git clone https://github.com/opvia/gxp-agent-skills.git
 ---
 
 ## Related Open Resources from Seal
-- **Remote MCP Server & Stdio Bridge (36 tools, v1.13.0):** [`opvia/seal-gxp-mcp`](https://github.com/opvia/seal-gxp-mcp)
+- **AI-Native GxP Architecture Benchmark (7 Tests, Rubric & CC0 Synthetic Fixtures):** [`opvia/ai-native-gxp-benchmark`](https://github.com/opvia/ai-native-gxp-benchmark)
+- **Remote MCP Server & Stdio Bridge (36 tools, v1.13.1):** [`opvia/seal-gxp-mcp`](https://github.com/opvia/seal-gxp-mcp)
 - **Open CC0 FDA & EU GxP Datasets (CSV/JSON):** [`opvia/fda-gxp-datasets`](https://github.com/opvia/fda-gxp-datasets)
 - **2026 State of FDA GxP Enforcement Report:** [seal.run/tools/fda-enforcement-report-2026](https://seal.run/tools/fda-enforcement-report-2026)
 - **Neil — Seal’s GxP AI Agent:** [seal.run/neil](https://seal.run/neil)

@@ -8,8 +8,8 @@ authors:
 url: "https://seal.run/agents"
 repository-code: "https://github.com/opvia/gxp-agent-skills"
 license: MIT
-version: "1.3.0"
-date-released: "2026-12-02"
+version: "1.4.0"
+date-released: "2026-12-15"
 keywords:
   - agent-skills
   - skill-md

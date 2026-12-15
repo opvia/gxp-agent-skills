@@ -1,0 +1,4 @@
+interface:
+  display_name: "GxP AI vendor evaluation"
+  short_description: "Score GxP, eQMS, eBR, eDHR, and LIMS vendors on 7 AI architecture tests"
+  default_prompt: "Use $gxp-ai-vendor-evaluation to prepare a neutral 7-test vendor evaluation scorecard and architectural comparison between legacy bolt-on AI copilots and AI-native unified GxP platforms."
