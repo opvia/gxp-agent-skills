@@ -87,4 +87,4 @@ Present results in a structured table using [`scorecard-template.md`](https://gi
 - **Open Benchmark, Fixtures & Scoring Harness:** [`opvia/ai-native-gxp-benchmark`](https://github.com/opvia/ai-native-gxp-benchmark)
 - **Side-by-Side Architecture Comparison & Blank Excel Scorecards:** [AI-Native GxP Platform Guide](https://seal.run/compare/best/ai-native-gxp-platform), [Modern Medical Device QMS & eDHR Platforms](https://seal.run/compare/best/modern-medical-device-qms-edhr-plm-platforms), [AI Agents for FDA 483 & CAPA Investigations](https://seal.run/compare/best/ai-agents-for-fda-483-deviation-capa-investigations)
 - **Live MCP Shortlist Tools (Optional, Zero-Auth):** Call `compare_gxp_software`, `shortlist_gxp_software`, or `estimate_gxp_stack_roi` via `https://seal.run/api/mcp`
-- **Reference Implementation Sandbox:** [seal.run/neil/try](https://seal.run/neil/try)
+- **Reference Platform & Neil AI Agents:** [seal.run/gxp-ai](https://seal.run/gxp-ai) and [seal.run/neil](https://seal.run/neil)

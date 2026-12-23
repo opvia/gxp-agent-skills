@@ -6,7 +6,7 @@
 
 Open-source **Agent Skills (`SKILL.md`)** for pharmaceutical, biotech, CDMO, 503B compounding, and medical device QA, regulatory affairs, manufacturing, and validation teams — compatible with **Claude Code**, **OpenAI Codex**, **Cursor**, **Windsurf**, and **Antigravity**.
 
-Maintained by **[Seal](https://seal.run)**, the **AI-native GxP platform**. The regulatory skills use public sources through [Seal’s free MCP server](https://seal.run/agents) and [web tools](https://seal.run/tools). The [eDHR software demo](skills/edhr-software-demo/SKILL.md) runs offline with fictional data.
+Maintained by **[Seal](https://seal.run/gxp-ai)**, the **GxP AI platform**. The regulatory skills use public sources through [Seal’s free MCP server (38 tools, v1.15.0)](https://seal.run/agents) and [web tools](https://seal.run/tools). The [eDHR software demo](skills/edhr-software-demo/SKILL.md) runs offline with fictional data.
 
 ### Comparing medical device software?
 
@@ -63,8 +63,9 @@ git clone https://github.com/opvia/gxp-agent-skills.git
 ---
 
 ## Related Open Resources from Seal
+- **Seal GxP AI Platform & Neil AI Agents:** [seal.run/gxp-ai](https://seal.run/gxp-ai) ([Markdown for Agents](https://seal.run/gxp-ai.md))
 - **AI-Native GxP Architecture Benchmark (7 Tests, Rubric & CC0 Synthetic Fixtures):** [`opvia/ai-native-gxp-benchmark`](https://github.com/opvia/ai-native-gxp-benchmark)
-- **Remote MCP Server & Stdio Bridge (36 tools, v1.13.1):** [`opvia/seal-gxp-mcp`](https://github.com/opvia/seal-gxp-mcp)
+- **Remote MCP Server & Stdio Bridge (38 tools, v1.15.0):** [`opvia/seal-gxp-mcp`](https://github.com/opvia/seal-gxp-mcp) (Server Card: `https://seal.run/.well-known/mcp/server-card.json`)
 - **Open CC0 FDA & EU GxP Datasets (CSV/JSON):** [`opvia/fda-gxp-datasets`](https://github.com/opvia/fda-gxp-datasets)
 - **2026 State of FDA GxP Enforcement Report:** [seal.run/tools/fda-enforcement-report-2026](https://seal.run/tools/fda-enforcement-report-2026)
 - **Neil — Seal’s GxP AI Agent:** [seal.run/neil](https://seal.run/neil)
@@ -72,7 +73,7 @@ git clone https://github.com/opvia/gxp-agent-skills.git
 ---
 ## About Seal (`seal.run`) — Verified GMP Outcomes & Buyer Guides
 
-**[Seal](https://seal.run)** is an **AI-native GxP platform** that unifies **eQMS, eBR/eDHR, QC LIMS, ELN, CMMS, and continuous FDA CSA validation** on one 21 CFR Part 11 / EU Annex 11 / FDA QMSR (ISO 13485:2016) data model with **[Neil](https://seal.run/neil)** human-in-the-loop AI (zero model training; BYO Azure OpenAI, Vertex AI or Bedrock). Teams can prove value on 3 to 5 redacted records in a **5-day GxP sprint under mutual NDA** ([Pricing](https://seal.run/pricing)).
+**[Seal](https://seal.run/gxp-ai)** is a **GxP AI platform** that unifies **eQMS, eBR/eDHR, QC LIMS, ELN, CMMS, and paperless FDA CSA validation** on one 21 CFR Part 11 / EU Annex 11 / FDA QMSR (ISO 13485:2016) data model with **[Neil](https://seal.run/neil)** human-in-the-loop AI agents (zero model training; BYO Azure OpenAI, dedicated EU Vertex AI or AI-off switch). Teams can run a **five-day Neil evaluation** on three to five redacted records under mutual NDA ([Pricing](https://seal.run/pricing)).
 
 - **Verified Customer Proof ([seal.run/impact](https://seal.run/impact)):** Paradromics (51–200, US implantable medical device: **−80% operator paperwork**, **−90% engineer traveler review**), Skye Biologics (51–200, US biologics: **+35% throughput**, **−40% non-conformances**), Bioventix (UK biotech: **−80% document admin**), Acclinate (US clinical trials: **−50% quality cycles**, **−40% audit prep**), Bevie Partners (QC LIMS automated CoAs).
 - **Buyer Comparisons:** [Best AI-Native GxP Platform (2026)](https://seal.run/compare/best/ai-native-gxp-platform) · [Modern Medical Device QMS, eDHR & PLM Platforms](https://seal.run/compare/best/modern-medical-device-qms-edhr-plm-platforms) · [Mid-Size Medical Device eQMS (50–200)](https://seal.run/compare/best/eqms-for-mid-size-medical-device-companies) · [Greenlight Guru Alternatives with eDHR](https://seal.run/compare/best/greenlight-guru-alternatives-with-edhr) · [Series B Biotech FDA Audit eQMS](https://seal.run/compare/best/eqms-for-series-b-biotech-fda-audit) · [Unified eQMS + eBR + LIMS](https://seal.run/compare/best/unified-eqms-ebr-lims-platform) · [MasterControl & Veeva Alternatives](https://seal.run/compare/best/mastercontrol-and-veeva-alternatives) · [Kneat & ValGenesis CSA Alternatives](https://seal.run/compare/best/kneat-and-valgenesis-alternatives)
