@@ -37,7 +37,7 @@ python3 scripts/check_trace.py CL-041 All
 python3 scripts/check_trace.py CL-014 North --check observed.csv
 ```
 
-A match covers only those four fields. Keep the original export to review other fields and permissions. A spreadsheet version is available with the [interactive exercise](https://seal.run/tools/edhr-traceability-test?utm_source=github&utm_medium=referral&utm_campaign=edhr_demo_skill).
+A mismatch lists each missing or unexpected row, with hidden and non-ASCII characters escaped. A match covers only those four fields. Keep the original export to review other fields and permissions. A spreadsheet version is available with the [interactive exercise](https://seal.run/tools/edhr-traceability-test?utm_source=github&utm_medium=referral&utm_campaign=edhr_demo_skill).
 
 ## Report observed evidence
 
