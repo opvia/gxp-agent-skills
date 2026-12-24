@@ -131,7 +131,8 @@ class ValidatorTest(unittest.TestCase):
         self.check_skill("Finds parts.", "Runs find_parts.", "find_parts is not a tool in the MCP contract")
         for text in (
             "scripts/find_it.py",
-            "`https://example.com/parts.json?search=part_code:M6+AND+sold_date:2026`",
+            "`https://example.com/parts.json?search=(part_code:M6+AND+sold_date:2026)`",
+            "`example.com/parts.json?search=part_code:M6+AND+sold_date:2026&sort=sold_date:desc`",
             "`find_part`, `order_part`",
         ):
             self.check_skill("`plan_visit`", text)

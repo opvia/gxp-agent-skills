@@ -34,8 +34,9 @@ NOT_TEXT = re.compile(
 FENCE = re.compile(r"^\s*(```|~~~).*?^\s*\1", re.S | re.M)
 CODE = re.compile(r"`([^`]+)`")
 URL = re.compile(r"https?://\S+")
-# A snake_case word, unless it belongs to a path or a file name.
-SNAKE = re.compile(r"(?<![\w/.-])[a-z0-9]+(?:_[a-z0-9]+)+(?!\w|[/.-]\w)")
+# A snake_case word, unless it belongs to a path, a file name or a query such as
+# `api.fda.gov/device/510k.json?search=product_code:QIH+AND+decision_date:2026`.
+SNAKE = re.compile(r"(?<![\w/.?&=+-])[a-z0-9]+(?:_[a-z0-9]+)+(?!\w|[/.-]\w)")
 # `cliffYear` or `vvm1`: never an ordinary word, so always worth checking.
 MIXED = re.compile(r"[a-z]+[A-Z0-9]\w*")
 # `live: true` or `live=true`, but not a URL or a comparison.
