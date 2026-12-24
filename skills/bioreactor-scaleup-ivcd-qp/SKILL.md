@@ -10,7 +10,7 @@ Use this skill when an upstream Process Development, MSAT, or CDMO tech-transfer
 ## Verified Deterministic Tools (Seal MCP `https://seal.run/api/mcp`)
 
 1. Call `calculate_bioreactor_scale_up` with:
-   - Small-scale and target commercial working volumes (`v1L`, `v2L`), impeller diameters (`d1M`, `d2M`), baseline agitation speed (`n1Rpm`), and optional sparge velocities (`vs1`, `vs2`) and fed-batch daily VCD/titer series.
+   - Small-scale and target commercial working volumes (`v1L`, `v2L`), impeller diameters (`d1M`, `d2M`), baseline agitation speed (`n1Rpm`), and optional sparge rates in vvm (`vvm1`, `vvm2`) with tank diameters (`t1M`, `t2M`) and fed-batch daily VCD/titer series (`cultureSeries`, one `day, VCD, titer` line per day).
 2. Pair with `search_gxp_guidance` for Scale-Down Model qualification, DoE Process Characterization (`design-of-experiments-doe-process-characterization-biopharma`), Hybrid Digital Twins (`bioprocess-digital-twins-hybrid-mechanistic-ml-models`), and CDMO tech transfer (`ai-in-tech-transfer-and-process-development-biopharma`).
 
 ## Output & Verification Checklist

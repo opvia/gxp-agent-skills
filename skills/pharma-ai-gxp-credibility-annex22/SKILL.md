@@ -10,11 +10,10 @@ Use this skill when a pharma AI/ML lead, CSV/CSA engineer, or VP Quality needs t
 ## Verified Deterministic Tools (Seal MCP `https://seal.run/api/mcp`)
 
 1. Call `assess_ai_gxp_credibility` with:
-   - `domain`: Process Development, PAT Manufacturing, QC Bioassay/Lab, QA Batch Review, or Stability/CPV.
-   - `modelInfluence`: `"low"`, `"medium"`, or `"high"`.
-   - `decisionConsequence`: `"low"`, `"medium"`, or `"high"`.
-   - `modelArchitecture`: `"static-ml"`, `"dynamic-adaptive"`, or `"generative-llm"`.
-   - `humanInTheLoop`: boolean.
+   - `domain`: `"pd-msat"`, `"manufacturing-pat"`, `"qc-bioassay"`, or `"quality-batch-review"`.
+   - `influence`: `"low"`, `"medium"`, or `"high"`.
+   - `consequence`: `"low"`, `"medium"`, or `"high"`.
+   - `architecture`: `"deterministic-stats"`, `"static-ml-vision"`, `"llm-rag-proposal"`, or `"continuous-adaptive"`.
 2. Pair with `check_eu_annex_11_22_readiness` and `search_gxp_guidance` (`fda-7-step-ai-credibility-framework-drug-manufacturing`, `gamp-5-ai-and-machine-learning-validation-lifecycle`, `eu-gmp-annex-22`, `gxp-feature-stores-reproducible-notebooks-ai`).
 
 ## Output & Verification Checklist

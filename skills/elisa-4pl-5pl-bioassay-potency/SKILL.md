@@ -10,10 +10,10 @@ Use this skill when a QC bioanalytical scientist, biostatistician, or PD enginee
 ## Verified Deterministic Tools (Seal MCP `https://seal.run/api/mcp`)
 
 1. Call `fit_elisa_4pl_curve` with:
-   - `concentrations`: Positive dose concentrations (e.g., `ng/mL`).
-   - `responses`: Measured optical density (OD) or luminescence values.
-   - `model`: `"4PL"` (default) or `"5PL"` (asymmetric curves).
-   - Optional `testConcentrations` and `testResponses` for Reference vs Test relative potency and USP `<1032>` parallelism evaluation.
+   - `referenceData`: One `concentration, rep1, rep2, rep3` line per standard, with positive dose concentrations and measured optical density (OD) or luminescence values.
+   - `unit`: Concentration unit (e.g., `ng/mL`).
+   - `model`: `"4pl"` (default) or `"5pl"` (asymmetric curves).
+   - Optional `testData`, in the same format, for Reference vs Test relative potency and USP `<1032>` parallelism evaluation.
 2. For analytical outlier governance (why Grubbs/Dixon tests cannot discard chemical OOS results without assignable lab error) and TOST equivalence rules, pair with `search_gxp_guidance` (`usp-1010-analytical-data-interpretation-and-outliers-gmp`, `4pl-5pl-curve-fitting-elisa-potency-gmp`, `allotrope-simple-model-asm-pharma-data-engineering`).
 
 ## Output & Verification Checklist

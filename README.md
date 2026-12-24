@@ -36,10 +36,10 @@ You can also [run the exercise in a browser and download the Excel key](https://
 | **FDA 510(k) Clearance & Predicate Research** | [`skills/fda-510k-predicate-research/SKILL.md`](skills/fda-510k-predicate-research/SKILL.md) | Benchmarks 9,389 official 2024–2026 510(k) clearances, 19 panel review-day medians, Top 50 product codes & live `api.fda.gov` predicate search | `search_fda_510k_clearances`, [FDA 510(k) Explorer](https://seal.run/tools/fda-510k-explorer) |
 | **FDA GxP Guidance Intelligence** | [`skills/fda-guidance-intelligence/SKILL.md`](skills/fda-guidance-intelligence/SKILL.md) | Searches 1,851 active official FDA guidances (CDER, CBER, CDRH, OCP, OCE, OII), direct `fda.gov` PDFs & open federal comment dockets | `search_fda_guidance_documents`, [FDA Guidance Library](https://seal.run/tools/fda-guidance) |
 | **EU MDR (2017/745) & EU Annex 11 / 22 AI** | [`skills/eu-mdr-annex-22-compliance/SKILL.md`](skills/eu-mdr-annex-22-compliance/SKILL.md) | Classifies medical devices & Rule 11 SaMD across 22 MDR Annex VIII rules and scores EU GMP Annex 11 + Draft Annex 22 AI readiness | `classify_eu_mdr_device`, `check_eu_annex_11_22_readiness`, [EU MDR](https://seal.run/tools/eu-mdr-classification) \| [Annex 11/22](https://seal.run/tools/eu-annex-11-22-readiness) |
-| **FDA Form 483 Readiness & 15-Day Response** | [`skills/fda-483-readiness/SKILL.md`](skills/fda-483-readiness/SKILL.md) | Computes exact 15 US federal business days (5 U.S.C. 6103), benchmarks cited CFR/QMSR clauses & structures CAPA responses | `search_fda_483_citations`, `calculate_fda_483_response_deadline`, [483 Deadline Planner](https://seal.run/tools/fda-483-response-deadline) |
+| **FDA Form 483 Readiness & 15-Day Response** | [`skills/fda-483-readiness/SKILL.md`](skills/fda-483-readiness/SKILL.md) | Computes exact 15 US federal business days (5 U.S.C. 6103), benchmarks cited CFR/QMSR clauses & structures CAPA responses | `search_fda_483_citations`, `search_fda_warning_letters`, [483 Deadline Planner](https://seal.run/tools/fda-483-response-deadline) |
 | **FDA QMSR / ISO 13485:2016 Gap Audit** | [`skills/fda-qmsr-iso-13485-gap/SKILL.md`](skills/fda-qmsr-iso-13485-gap/SKILL.md) | Maps legacy 21 CFR 820 procedures to ISO 13485:2016 clauses with live FY2026 FDA QMSR citation counts | `qmsr_clause_crosswalk`, `lookup_gxp_regulation_clause`, [QMSR Crosswalk](https://seal.run/tools/qmsr-crosswalk) |
 | **OOS Phase I & II Laboratory Investigation** | [`skills/oos-laboratory-investigation/SKILL.md`](skills/oos-laboratory-investigation/SKILL.md) | Guides FDA May 2022 & MHRA Phase Ia/Ib/II/III OOS assessments, FAR (3-day) & BPDR (45-day) clocks & retest guardrails | `lookup_gxp_regulation_clause`, [OOS Decision Tool](https://seal.run/tools/oos-investigation-workflow) |
-| **GxP Computer Software Assurance (CSA) & Part 11** | [`skills/gxp-validation-csa/SKILL.md`](skills/gxp-validation-csa/SKILL.md) | Classifies software functions under FDA CSA, GAMP 5 (2nd Ed.), 21 CFR Part 11 & EU GMP Annex 11 + estimates CSV vs CSA validation cost | `estimate_validation_cost`, `search_gxp_templates`, [CSA Planner](https://seal.run/tools/csa) |
+| **GxP Computer Software Assurance (CSA) & Part 11** | [`skills/gxp-validation-csa/SKILL.md`](skills/gxp-validation-csa/SKILL.md) | Classifies software functions under FDA CSA, GAMP 5 (2nd Ed.), 21 CFR Part 11 & EU GMP Annex 11 | `lookup_gxp_regulation_clause`, `search_gxp_templates`, [CSA Planner](https://seal.run/tools/csa) |
 | **Supplier, CDMO & 503B FDA Due Diligence** | [`skills/supplier-fda-due-diligence/SKILL.md`](skills/supplier-fda-due-diligence/SKILL.md) | Screens contract manufacturers, API suppliers, labs & 503B facilities across 1,608 FDA warning letters, 15,036 recalls & 100 active 503B records | `search_fda_warning_letters`, `lookup_openfda_recalls`, `search_fda_503b_facilities` |
 
 ---
@@ -59,6 +59,14 @@ bunx skills add opvia/gxp-agent-skills --skill edhr-software-demo
 # Or clone the collection to inspect the files and use them directly
 git clone https://github.com/opvia/gxp-agent-skills.git
 ```
+
+### 3. Check a change to a skill
+```bash
+python3 scripts/validate_skills.py
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+This checks each `SKILL.md` against the [Agent Skills specification](https://agentskills.io/specification), and each tool and argument it names against the [MCP contract](scripts/seal-gxp-contract.json). Write an argument as `name` or `name: value`, and put quotes around a value on its own. A name from another API goes in `OTHER_NAMES` in the script.
 
 ---
 
