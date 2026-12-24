@@ -12,7 +12,7 @@ Guides European, UK, and global biopharma QA, Regulatory Affairs, and Qualified 
 
 ## When to Use
 
-- Use when preparing a manufacturing or packaging site for an EU NCA (BfArM, ANSM, HPRA, AEMPS, AIFA, IGJ, MPA) or UK MHRA GMP inspection.
+- Use when preparing a manufacturing or packaging site for an EU NCA (such as ANSM, HPRA, AEMPS, AIFA, IGJ, the Swedish MPA, or a German state authority) or UK MHRA GMP inspection.
 - Use when qualifying or re-auditing a European, UK, Indian, Chinese, or US CDMO/API supplier and screening for active EudraGMDP or UK MHRA-GMDP Statements of Non-Compliance.
 - Use when mapping historical EU/UK GMP Non-Compliance patterns (Annex 1 sterility assurance, Chapter 1 PQS, Chapter 4 / Annex 11 data integrity, Annex 15 validation) to pre-inspection audit checks.
 - Do not use as a substitute for Qualified Person (Annex 16) batch certification authority, local NCA legal counsel, or formal regulatory filings.
@@ -26,21 +26,34 @@ Guides European, UK, and global biopharma QA, Regulatory Affairs, and Qualified 
 
 ### 1. Screen site and supplier history against official EU/UK GMP records
 
-- Query `search_eu_uk_gmp_inspections` on `https://seal.run/api/mcp` only after approval for the external lookup, using public keywords (country, competent authority, deficiency domain, or public manufacturer name).
-- Review active EMA EudraGMDP and UK MHRA Statements of Non-Compliance, including supply-prohibition scope, affected dosage forms, and issuing NCA.
-- Cross-check active UK MHRA GMP Certificate (GMPC) register records and MHRA EU GMP clause citation counts against the site's inspection scope.
+- Query `search_eu_uk_gmp_inspections` on `https://seal.run/api/mcp` only after approval for the external lookup, using public keywords (country, competent authority, deficiency domain, or public manufacturer name). Search the distinctive part of a name, without Ltd, Limited or Pvt, because a different suffix can return no results.
+- Use the matching reports for your filter. The deficiency table covers the whole dataset whatever you filter, and its MHRA citation counts are from 2018 and 2019.
+- Open each statement in the official database. Match the legal name and site address, then record the issue date, scope, supply restrictions, issuing NCA, and any later remark. An old statement does not by itself show the site's current state, because in principle one is lifted only after a new EU inspection ([EMA Q&A](https://www.ema.europa.eu/en/human-regulatory-overview/research-development/compliance-research-development/good-manufacturing-practice/guidance-good-manufacturing-practice-good-distribution-practice-questions-answers)).
+- Look for a current GMP certificate that covers the site and activity. No matching statement is not evidence of GMP compliance.
 
 ### 2. Map top EU/UK GMP deficiency themes to site evidence
 
-- **Annex 1 Sterility Assurance & CCS:** Verify Contamination Control Strategy effectiveness, aseptic process simulation (media fills), Grade A/B environmental monitoring excursions, and isolator/cleanroom qualification records.
-- **Chapter 1 Pharmaceutical Quality System & Management Oversight:** Verify deviation root-cause adequacy, CAPA effectiveness checks, Product Quality Reviews (PQRs), and QP oversight of outsourced activities (Chapter 7).
-- **Chapter 4 Documentation & Annex 11 Data Integrity:** Verify ALCOA+ controls, chromatography/LIMS audit trail review cadence, user privilege separation, and validated backup/restore testing.
-- **Annex 15 Qualification & Validation:** Verify Validation Master Plan currency, equipment IQ/OQ/PQ baselines, process validation, and cleaning validation MACO rationales.
+- **Annex 1 Sterility Assurance & CCS:** Verify Contamination Control Strategy effectiveness (2.3), aseptic process simulation (media fills), Grade A/B environmental monitoring excursions, and isolator/cleanroom qualification records.
+- **Chapter 1 Pharmaceutical Quality System & Management Oversight:** Verify deviation root-cause adequacy and CAPA effectiveness checks (1.4(xiv)), Product Quality Reviews (1.10), and the contract giver's oversight of outsourced activities (Chapter 7).
+- **Chapter 4 Documentation & Annex 11 Data Integrity:** Verify ALCOA+ controls, chromatography/LIMS audit trail review (Annex 11, 9), user access control (12), and backup/restore testing (7.2). The 2011 versions are in force. Their 2025 revisions are drafts.
+- **Annex 15 Qualification & Validation:** Verify Validation Master Plan currency, equipment IQ/OQ/PQ baselines, process validation, and cleaning limits based on a toxicological evaluation (10.6).
 
 ### 3. Build a QP & inspection-readiness gap matrix
 
-- Organize findings by EudraLex Volume 4 Chapter/Annex, deficiency severity (Critical / Major / Other), required objective evidence, owner, and verification target date.
-- Distinguish EU EEA requirements (Directive (EU) 2017/1572, EudraLex Volume 4 current revisions including revised Annex 19) from Great Britain (Human Medicines Regulations 2012 & MHRA Orange Guide) and Northern Ireland (EU GMP applies for EU/UK QP certification).
+- Organize findings by EudraLex Volume 4 Chapter/Annex, provisional severity ([Critical / Major / Other](https://www.gov.uk/guidance/good-manufacturing-practice-and-good-distribution-practice)), required objective evidence, owner, and verification target date.
+- Mark a gap only after reading the site's evidence. Otherwise write "Not assessed". Only an inspector grades a deficiency.
+- Cite the law that fits the product and market (checked 24 December 2026):
+
+  | Scope | Law | Guidance |
+  |---|---|---|
+  | EU/EEA human medicines | Directive (EU) 2017/1572, through national law | [EudraLex Volume 4](https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en), including Annex 19 as revised from 24 September 2026 |
+  | EU/EEA investigational medicines | Delegated Regulation (EU) 2017/1569 | Volume 4 and the Commission's IMP guideline |
+  | EU/EEA active substances, human use | Delegated Regulation (EU) No 1252/2014 | Volume 4, Part II |
+  | EU/EEA veterinary medicines | Implementing Regulations (EU) 2025/2091 and 2025/2154 | EudraLex Volume 4 page |
+  | United Kingdom | Human Medicines Regulations 2012, [B17](https://www.legislation.gov.uk/uksi/2012/1916/regulation/B17) (Great Britain) and [C17](https://www.legislation.gov.uk/uksi/2012/1916/regulation/C17) | EU guidelines as at 31 December 2020, plus versions MHRA has published since |
+
+- Do not assume that a newer EU annex applies in the UK. Check MHRA.
+- For Northern Ireland, check the site of batch release. MHRA says release at a Great Britain site is recognised in the UK only, and release at a Northern Ireland site in the UK and EU ([Table 1](https://www.gov.uk/government/publications/wholesalers-manufacturers-guidance-following-agreement-of-the-windsor-framework/wholesalers-manufacturers-guidance-following-agreement-of-the-windsor-framework)).
 
 ## Examples
 
@@ -49,7 +62,7 @@ Illustrative interaction example:
 ```text
 User request: We are qualifying a sterile injectable CDMO in India for EU and UK supply. Check active EU/UK GMP non-compliance themes for sterile sites and build a pre-audit checklist mapped to EudraLex Volume 4.
 Inputs: Dosage form = sterile injectable; markets = EEA + UK; public lookup = search_eu_uk_gmp_inspections(country="India", deficiency="sterility-assurance-annex-1").
-Expected result: Summarizes public active EudraGMDP/MHRA NCR patterns for sterile manufacturing in India and outputs a clause-mapped QP audit readiness matrix covering Annex 1 CCS, aseptic interventions, Chapter 1 PQS, and Annex 11 audit trails.
+Expected result: Lists the matching EudraGMDP/MHRA statements with report number, issue date and authority, asks approval to search the CDMO by name, says what was not found or not checked, and outputs a clause-mapped QP audit readiness matrix covering Annex 1 CCS, aseptic interventions, Chapter 1 PQS, and Annex 11 audit trails.
 ```
 
 ## Limitations
