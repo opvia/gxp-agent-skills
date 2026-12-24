@@ -9,7 +9,7 @@ Use this skill when a pharma AI/ML lead, CSV/CSA engineer, or VP Quality needs t
 
 **Both AI texts are drafts, not requirements (checked 24 December 2026).** Say so in every output.
 - [FDA draft guidance](https://www.fda.gov/media/184830/download) (January 2025, docket FDA-2024-D-4689) covers AI that supports regulatory decisions on drug safety, effectiveness or quality, including manufacturing. It excludes drug discovery, and internal efficiencies that do not affect patient safety, drug quality or study reliability.
-- [Draft EU GMP Annex 22](https://health.ec.europa.eu/consultations/stakeholders-consultation-eudralex-volume-4-good-manufacturing-practice-guidelines-chapter-4-annex_en) (consultation closed 7 October 2025) is not in [EudraLex Volume 4](https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en). Check that page again before relying on this.
+- [Draft EU GMP Annex 22](https://health.ec.europa.eu/consultations/stakeholders-consultation-eudralex-volume-4-good-manufacturing-practice-guidelines-chapter-4-annex_en) (consultation closed 7 October 2025) is not in [EudraLex Volume 4](https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en). Check that page again before relying on this. EMA's [2026 workshop report](https://www.ema.europa.eu/en/documents/report/report-multistakeholder-workshop-expert-contributions-artificial-intelligence-guidance-development-annex-22_en.pdf) says the drafting group has discussed allowing LLMs under documented, risk-based controls, so the scope rule below may change.
 - Rules already in force, such as 21 CFR Parts 11 and 211 and EU GMP Annex 11 (2011), still apply.
 
 ## Before Scoring

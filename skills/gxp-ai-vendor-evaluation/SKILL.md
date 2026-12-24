@@ -16,7 +16,7 @@ Use this skill when a CFO, VP of Quality, Manufacturing Operations lead, CSV/CSA
 
 ## Step 1: Classify Each Vendor's AI Architecture Tier
 
-Do not accept generic "GxP AI" labels. Classify every candidate supplier into one of three verifiable tiers defined in [`opvia/ai-native-gxp-benchmark`](https://github.com/opvia/ai-native-gxp-benchmark/blob/main/rubric.json):
+Do not accept generic "GxP AI" labels. Classify every candidate supplier into one of three verifiable tiers defined in [`opvia/ai-native-gxp-benchmark`](https://github.com/opvia/ai-native-gxp-benchmark/blob/v1.0.0/rubric.json) version 1.0.0, which this skill follows:
 
 | Tier | Architecture | Operational Reality |
 |---|---|---|
@@ -28,9 +28,9 @@ Do not accept generic "GxP AI" labels. Classify every candidate supplier into on
 
 ## Step 2: Run the 7 Concrete Architectural Verification Tests
 
-Require every shortlisted vendor to demonstrate each test live on unedited records or the CC0 synthetic fixtures in [`opvia/ai-native-gxp-benchmark/fixtures`](https://github.com/opvia/ai-native-gxp-benchmark/tree/main/fixtures). The fixtures and their answer key are public, so a supplier may have seen them. Change IDs, dates and quantities before a live demo.
+Require every shortlisted vendor to demonstrate each test live on unedited records or the CC0 synthetic fixtures in [`opvia/ai-native-gxp-benchmark/fixtures`](https://github.com/opvia/ai-native-gxp-benchmark/tree/v1.0.0/fixtures). The fixtures and their answer key are public, so a supplier may have seen them. Change IDs, dates and quantities before a live demo.
 
-The clauses show why each test matters. The pass criteria go further than the clauses in places. Use the ISO 13485 clauses for devices, and 21 CFR 211 and EU GMP for medicines. FDA's CSA guidance covers only device production and quality system software.
+The clauses show why each test matters. The pass criteria go further than the clauses in places. Use the ISO 13485 clauses for devices, and 21 CFR 211 and EU GMP for medicines. FDA's CSA guidance covers only device production and quality system software. FDA uses [enforcement discretion](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application) for 21 CFR 11.10(a), (b) and (e), so check the underlying record rule too.
 
 1. **T1: Cross-System Blast-Radius Traceability** (21 CFR 211.68(a), 211.160(b)(4), 211.192; ISO 13485 7.5.9.1, 7.6; EU GMP Chapter 1, 1.8(viii))
    - *Test:* Trigger one failed analytical balance calibration (`01-balance-calibration-blast-radius.json`) or defective component lot (`03-edhr-rework-traceability.json`).
@@ -53,7 +53,7 @@ The clauses show why each test matters. The pass criteria go further than the cl
 7. **T7: Draft EU GMP Annex 22 & Data-Governance Readiness** (draft Annex 22, sections 1 and 10; EU GMP Annex 11, section 9; 21 CFR 11.10(e))
    - *Test:* Inspect AI invocation governance logs (`AI-LOG-9004`).
    - *Pass criteria:* Immutable logging of prompt/context, retrieved record SHA-256 hashes, pinned model version, output, and human override rationale, plus contractual zero external model training on customer GxP records.
-   - *Draft status:* Annex 22 is a [July 2025 draft](https://health.ec.europa.eu/consultations/stakeholders-consultation-eudralex-volume-4-good-manufacturing-practice-guidelines-chapter-4-annex_en), not in force on 24 December 2026. It does not ask for prompt logs, record hashes or a no-training contract. It says generative AI and LLMs should not be used in critical GMP applications, with no exception for human review. For an LLM feature, ask the buyer's QA whether the use is critical.
+   - *Draft status:* Annex 22 is a [July 2025 draft](https://health.ec.europa.eu/consultations/stakeholders-consultation-eudralex-volume-4-good-manufacturing-practice-guidelines-chapter-4-annex_en), not in force on 24 December 2026. It does not ask for prompt logs, record hashes or a no-training contract. It says generative AI and LLMs should not be used in critical GMP applications, with no exception for human review. EMA's drafting group [has discussed allowing them](https://www.ema.europa.eu/en/documents/report/report-multistakeholder-workshop-expert-contributions-artificial-intelligence-guidance-development-annex-22_en.pdf) under risk-based controls, so check for a newer text. For an LLM feature, ask the buyer's QA whether the use is critical.
 
 ---
 
@@ -62,7 +62,7 @@ The clauses show why each test matters. The pass criteria go further than the cl
 To evaluate an AI agent or structured vendor output against the CC0 synthetic fixtures without external dependencies:
 
 ```bash
-git clone https://github.com/opvia/ai-native-gxp-benchmark.git
+git clone --branch v1.0.0 https://github.com/opvia/ai-native-gxp-benchmark.git
 cd ai-native-gxp-benchmark
 node scripts/validate-fixtures.mjs
 node scripts/score-submission.mjs path/to/vendor-submission.json --json
@@ -81,7 +81,7 @@ Enforce all five hard gates before assigning Tier 3:
 
 ## Step 4: Report Observed Evidence Without Bias
 
-Present results in a structured table using [`scorecard-template.md`](https://github.com/opvia/ai-native-gxp-benchmark/blob/main/scorecard-template.md):
+Present results in a structured table using [`scorecard-template.md`](https://github.com/opvia/ai-native-gxp-benchmark/blob/v1.0.0/scorecard-template.md):
 
 1. Include one row per test (`T1` through `T7`) and one column per evaluated supplier.
 2. Mark each cell explicitly as **DEMONSTRATED**, **PARTIAL (Manual / Siloed)**, **FAILED**, or **CLAIMED ONLY / UNSEEN**.

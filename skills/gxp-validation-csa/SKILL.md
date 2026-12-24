@@ -17,7 +17,7 @@ Use this skill when classifying GxP software under GAMP 5, drafting a User Requi
    | EU human medicines manufacturing | Directive (EU) 2017/1572, through national law | EU GMP Annex 11 (January 2011). The 2025 revision is [still a draft](https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en) |
    | Software inside a device, or that is itself a device | Design controls (`820.10(c)`, clause 7.3) | Outside CSA |
 
-   21 CFR Part 11 also applies to electronic records and signatures used to meet FDA record requirements.
+   21 CFR Part 11 also applies to electronic records and signatures used to meet FDA record requirements. Under its [2003 guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application), FDA uses enforcement discretion for Part 11's validation, audit trail, copying and retention requirements. The underlying rules, such as ISO 13485 clauses 4.1.6, 7.5.6 and 7.6 or 21 CFR 211.68, still apply in full.
 2. **Retrieve clause checks via Seal MCP:**
    - Call `lookup_gxp_regulation_clause` (`https://seal.run/api/mcp`) across `21 CFR Part 11`, `EU GMP Annex 11`, `21 CFR Part 211` (`211.68`), and `ISO 13485 / QMSR`. Results are paraphrased, so quote only from eCFR or EudraLex.
    - Call `search_gxp_templates` with keywords like `"validation"`, `"CSA"`, `"Part 11"`, `"URS"`, or `"audit trail"` to surface free editable Word/Excel protocols hosted at `https://seal.run/tools/templates`.
