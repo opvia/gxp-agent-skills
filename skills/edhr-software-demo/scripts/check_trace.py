@@ -7,46 +7,61 @@ from collections import Counter
 from pathlib import Path
 
 VENDOR = Path(__file__).resolve().parents[1] / "assets" / "vendor"
-FIELDS = ["serial", "client", "state", "shipment"]
+HEADER = "serial,client,state,shipment"
 
 
-def load(name):
-    with (VENDOR / name).open(encoding="utf-8", newline="") as source:
-        return list(csv.DictReader(source))
+def visible(text):
+    """Escape line breaks and non-ASCII characters, so no value can pass for another."""
+    return text.encode("unicode_escape").decode("ascii")
+
+
+def load(path, header):
+    """Read the rows of a CSV file that has exactly this header."""
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.reader(source, strict=True)
+        try:
+            lines = [(reader.line_num, row) for row in reader if row]
+        except UnicodeDecodeError:
+            raise ValueError(f"{path} is not UTF-8 text. Save it as CSV UTF-8") from None
+        except csv.Error as error:
+            raise ValueError(f"{path} is not valid CSV at line {reader.line_num}: {error}") from None
+    if not lines:
+        raise ValueError(f"{path} is empty. Start it with {header}")
+    (_, found), *lines = lines
+    if found != header.split(","):
+        raise ValueError(f"{path} starts with {visible(','.join(found))}. Start it with {header}")
+    for number, row in lines:
+        if len(row) != len(found):
+            raise ValueError(f"{path} has {len(row)} fields at line {number}. Use {len(found)}")
+    return [tuple(row) for _, row in lines]
 
 
 def expected(lot, scope):
     installed = {}
-    for event in sorted(load("events.csv"), key=lambda e: int(e["sequence"])):
-        serial = event["serial"]
-        if event["event"] == "Install":
-            installed[serial] = event["connector_lot"]
+    events = load(VENDOR / "events.csv", "serial,sequence,event,connector_lot,nonconformance")
+    for serial, _, event, connector_lot, _ in sorted(events, key=lambda row: int(row[1])):
+        if event == "Install":
+            installed[serial] = connector_lot
         else:
             del installed[serial]
-    shipments = {r["serial"]: r["shipment"] for r in load("shipments.csv")}
-    for device in load("devices.csv"):
-        serial = device["serial"]
-        if installed.get(serial) == lot and scope in ("All", device["client"]):
-            yield serial, device["client"], device["state"], shipments.get(serial, "")
+    shipments = {serial: shipment for shipment, serial in load(VENDOR / "shipments.csv", "shipment,serial")}
+    for serial, client, _, state in load(VENDOR / "devices.csv", "serial,client,work_order,state"):
+        if installed.get(serial) == lot and scope in ("All", client):
+            yield serial, client, state, shipments.get(serial, "")
 
 
-def check(rows, source):
-    reader = csv.reader(source, strict=True)
-    if next(reader, None) != FIELDS:
-        raise ValueError("Use the header " + ",".join(FIELDS))
-    observed = Counter()
-    for row in reader:
-        if len(row) != len(FIELDS):
-            raise ValueError(f"Expected four fields at line {reader.line_num}")
-        observed[tuple(row)] += 1
+def compare(rows, observed):
     if observed == rows:
         print(f"Matched {sum(rows.values())} current rows. Check history and access separately.")
         return 0
-    writer = csv.writer(sys.stdout)
-    writer.writerow(["difference", *FIELDS])
-    for label, difference in (("missing", rows - observed), ("unexpected", observed - rows)):
+    missing, unexpected = rows - observed, observed - rows
+    writer = csv.writer(sys.stdout, quoting=csv.QUOTE_ALL, lineterminator="\n")
+    writer.writerow(["difference", *HEADER.split(",")])
+    for label, difference in (("missing", missing), ("unexpected", unexpected)):
         for row in difference.elements():
-            writer.writerow([label, *row])
+            writer.writerow([label, *map(visible, row)])
+    counts = f"{sum(missing.values())} missing, {sum(unexpected.values())} unexpected"
+    print(f"Mismatch: {counts}.", file=sys.stderr)
     return 1
 
 
@@ -56,17 +71,16 @@ def main():
     parser.add_argument("scope", choices=["All", "North"])
     parser.add_argument("--check", type=Path, help="Observed synthetic rows in CSV format")
     args = parser.parse_args()
-    rows = Counter(expected(args.lot, args.scope))
-    if args.check is None:
-        writer = csv.writer(sys.stdout)
-        writer.writerow(FIELDS)
-        writer.writerows(rows.elements())
-        return 0
     try:
-        with args.check.open(encoding="utf-8-sig", newline="") as source:
-            return check(rows, source)
-    except (OSError, ValueError, csv.Error) as exc:
-        parser.error(str(exc))
+        rows = Counter(expected(args.lot, args.scope))
+        observed = Counter(load(args.check, HEADER)) if args.check else None
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    if args.check:
+        return compare(rows, observed)
+    print(HEADER)
+    csv.writer(sys.stdout, lineterminator="\n").writerows(rows.elements())
+    return 0
 
 
 if __name__ == "__main__":
